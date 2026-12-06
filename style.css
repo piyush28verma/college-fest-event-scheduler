@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@source "./main.jsx";
+@layer base {
+ body { @apply m-0 bg-[#f7f8f5] text-[15px] text-[#242d28] antialiased; font-family: Inter, system-ui, sans-serif; }
+ h1,h2 { font-family: Georgia, serif; @apply leading-tight tracking-tight; }
+ h1 { @apply text-3xl md:text-4xl; }
+ h2 { @apply text-2xl; }
+ button { @apply cursor-pointer; }
+ :focus-visible { @apply outline-2 outline-offset-2 outline-[#16603f]; }
+ label { @apply block text-sm font-medium; }
+ input { @apply mt-1 block min-h-10 w-full min-w-0 rounded-md border border-stone-300 bg-white px-3 text-base; }
+ [role=alert] { @apply block mt-1 text-sm font-medium; }
+ [aria-invalid=true] { @apply border-dashed border-stone-800; }
+ table { @apply w-full table-fixed text-left text-sm; }
+ th { @apply bg-[#214f3c] font-medium text-white; }
+ th,td { @apply px-2 py-3 sm:px-4 sm:py-4; overflow-wrap:anywhere; }
+ th:first-child { width:34%; }
+ th:nth-child(2),th:nth-child(3) { width:17%; }
+ tr+tr { @apply border-t border-stone-200; }
+}
+@layer components {
+ .shell { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-8 xl:px-12; }
+ .primary,.secondary { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold; }
+ .primary { @apply bg-[#214f3c] text-white hover:bg-[#123b29] disabled:cursor-default disabled:opacity-50; }
+ .secondary { @apply border border-stone-300 bg-white hover:bg-stone-100; }
+ .icon { @apply grid size-9 shrink-0 place-items-center rounded text-stone-600 hover:bg-stone-100; }
+ .tab { @apply min-h-9 flex-1 rounded-md text-sm font-semibold aria-pressed:bg-white aria-pressed:text-[#214f3c] aria-pressed:shadow-sm; }
+ .clock { @apply whitespace-nowrap font-mono text-xs tabular-nums sm:text-sm; }
+}
